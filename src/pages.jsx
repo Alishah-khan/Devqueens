@@ -45,24 +45,7 @@ const Rider = ({ member, copy, onPick, onLeave }) => (
   </button>
 )
 
-const Carriage = () => (
-  <svg viewBox="0 0 260 110" className="carriage" aria-hidden="true">
-    <path d="M0 14h260" stroke="#c9a66b" strokeWidth="2" />
-    <rect x="14" y="8" width="232" height="10" fill="#8f76c2" />
-    <path d="M22 18h216l-14 62H36z" fill="#2c1a6b" stroke="#c9a66b" strokeWidth="2" />
-    <path d="M62 18l5 62M198 18l-5 62" stroke="#c9a66b" strokeWidth="2" />
-    <path d="M111 60l-4-22 13 10 10-15 10 15 13-10-4 22z" fill="#d9aefe" />
-    {[62, 198].map((x) => (
-      <g key={x} transform={`translate(${x} 90)`}>
-        <g className="wheel">
-          <circle r="17" fill="#0e1119" stroke="#a0b2e8" strokeWidth="4" />
-          <path d="M-15 0h30M0-15v30M-11-11l22 22M11-11l-22 22" stroke="#8f76c2" strokeWidth="2" />
-          <circle r="4" fill="#c9a66b" />
-        </g>
-      </g>
-    ))}
-  </svg>
-)
+
 
 const Crew = () => {
   const [who, setWho] = useState(null)
@@ -72,7 +55,6 @@ const Crew = () => {
   // short delay so the pointer can reach the LinkedIn link before the details go
   const hide = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setWho(null), 1200) }
   useEffect(() => () => clearTimeout(timer.current), [])
-  const cars = [0, 2, 4, 6].map((i) => team.slice(i, i + 2))
   return (
     <>
     <div className="mx-auto -mt-4 mb-2 min-h-24 w-fit min-w-48 text-center" aria-live="polite" onMouseEnter={keep} onMouseLeave={hide} onFocus={keep} onBlur={hide}>
@@ -85,16 +67,14 @@ const Crew = () => {
         </>
       ) : <p className="pt-2 text-sm text-peri">Hover or tap to meet the team</p>}
     </div>
-    <div className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden pt-8">
+    <div className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden py-4">
       <div className="marquee crew">
-        {[0, 1, 2, 3].flatMap((copy) => cars.map((pair, i) => (
-          <div key={`${copy}-${i}`} className={`car ${copy ? 'copy' : ''}`} aria-hidden={copy ? true : undefined}>
-            <div className="riders">{pair.map((m) => <Rider key={m.name} member={m} copy={copy} onPick={show} onLeave={hide} />)}</div>
-            <Carriage />
+        {[0, 1, 2, 3].flatMap((copy) => team.map((m, i) => (
+          <div key={`${copy}-${i}`} className={`mr-10 shrink-0 ${copy ? 'copy' : ''}`} aria-hidden={copy ? true : undefined}>
+            <Rider member={m} copy={copy} onPick={show} onLeave={hide} />
           </div>
         )))}
       </div>
-      <div className="rails" />
     </div>
     </>
   )
