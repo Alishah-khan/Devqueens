@@ -94,7 +94,7 @@ body { background: var(--color-night); color: var(--color-mist); font-family: va
 .prize { border-radius: 16px; border: 1px solid #a0b2e833; border-top: 3px solid var(--c); background: #191634; padding: 1.75rem 1rem; transition: translate .3s, box-shadow .3s; }
 .prize:hover { translate: 0 -6px; box-shadow: 0 14px 34px #0008; }
 
-/* calm backdrop so the ASCII never sits behind text */
+/* panel backdrop */
 .panel { border-radius: 28px; background: #0e1119d9; border: 1px solid #a0b2e81f; backdrop-filter: blur(8px); }
 
 /* floating team */
@@ -117,9 +117,6 @@ body { background: var(--color-night); color: var(--color-mist); font-family: va
   .orbit { animation: none; }
 }
 
-/* ASCII stays at the page edges, never behind the reading area */
-.ascii { opacity: .45; -webkit-mask-image: linear-gradient(90deg, #000, transparent 14%, transparent 86%, #000); mask-image: linear-gradient(90deg, #000, transparent 14%, transparent 86%, #000); }
-@media (max-width: 1279px) { .ascii { opacity: .18; } }
 
 /* text hierarchy: white headings, soft lavender-grey copy, orchid accent line */
 body { color: var(--color-body); }
@@ -127,3 +124,37 @@ body { color: var(--color-body); }
 .heading::after { content: ""; display: block; width: 40px; height: 3px; margin-top: .75rem; border-radius: 2px; background: var(--color-orchid); }
 
 .glow-amount { color: #fff; text-shadow: 0 0 14px #d9aefe, 0 0 36px #d9aefe99, 0 0 70px #4c21a8; }
+
+/* sharp corners everywhere except the track cards */
+.arch, .prize, .detect, .panel, .gem, .heading::after { border-radius: 0; }
+
+
+
+.text-center .heading::after, .heading.text-center::after { margin-inline: auto; }
+
+/* royal train: stops while you look at someone */
+.marquee.crew { animation-duration: 40s; }
+.marquee.crew:focus-within { animation-play-state: paused; }
+.car { width: 17rem; flex-shrink: 0; position: relative; }
+.car::after { content: ""; position: absolute; right: -.7rem; bottom: 3.2rem; width: 1.4rem; height: 3px; background: #c9a66b; }
+.car { margin-right: 1.4rem; }
+.riders { display: flex; justify-content: center; gap: .75rem; margin-bottom: -1.1rem; }
+.rider { cursor: pointer; transition: translate .35s; }
+.face-pic { display: grid; place-items: center; width: 7rem; height: 7rem; border-radius: 999px; overflow: hidden; border: 2px solid #d9aefe77; background: radial-gradient(circle at 50% 30%, #4c21a8, #231259); transition: box-shadow .35s, border-color .35s; }
+.rider:hover, .rider:focus-visible { translate: 0 -1.4rem; }
+.rider:hover .face-pic, .rider:focus-visible .face-pic { border-color: #d9aefe; box-shadow: 0 0 30px #d9aefe88; }
+.carriage { position: relative; display: block; width: 100%; pointer-events: none; }
+.wheel { animation: spin 3s linear infinite; }
+.marquee.crew:hover .wheel, .marquee.crew:focus-within .wheel { animation-play-state: paused; }
+.rails { height: 14px; margin-top: -3px; border-top: 3px solid #a0b2e877; background: repeating-linear-gradient(90deg, #8f76c266 0 10px, transparent 10px 34px) 0 3px / 100% 8px no-repeat; }
+@media (prefers-reduced-motion: reduce) { .marquee.crew .copy, .car::after { display: none; } .wheel { animation: none; } }
+
+/* lights fall on the prize cards only, in front of them */
+/* prize pool spotlights, falling in front of the boxes */
+.stage { position: relative; isolation: isolate; padding-top: 2.5rem; }
+.beam { position: absolute; z-index: 2; top: -4rem; width: 55%; height: calc(100% + 4rem); pointer-events: none; opacity: 0; filter: blur(14px);
+  background: linear-gradient(transparent, #ffe2a066 14%, #d9aefe22 62%, transparent); transition: opacity 1.2s .2s, rotate 1.6s cubic-bezier(.2,.8,.2,1) .2s; }
+.beam.left { left: 0; transform-origin: 0 0; clip-path: polygon(0 0, 8% 0, 100% 100%, 45% 100%); rotate: 18deg; }
+.beam.right { right: 0; transform-origin: 100% 0; clip-path: polygon(92% 0, 100% 0, 55% 100%, 0 100%); rotate: -18deg; }
+.stage.lit .beam { opacity: 1; rotate: 0deg; }
+@media (prefers-reduced-motion: reduce) { .beam { transition: none; rotate: 0deg; } }

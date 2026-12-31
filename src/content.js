@@ -6,6 +6,8 @@ export const sponsors = [
   ['hackunion', 'HackUnion'], ['lords', 'Lords Skill Academy'], ['github', 'GitHub'],
   ['mlh', 'Major League Hacking'], ['gemini', 'Gemini'], ['elevenlabs', 'ElevenLabs'],
 ]
+// This season's sponsors, shown under "Upcoming Sponsors"
+export const newSponsors = [['lords', 'Lords Skill Academy']]
 export const communities = [] // e.g. [['gdg', 'GDG Hyderabad']] with public/img/gdg.png
 
 export const specialAwards = [ // TODO: confirm names
@@ -13,9 +15,16 @@ export const specialAwards = [ // TODO: confirm names
   ['Best Social Impact', 'For a solution that helps people.'],
   ['Best Design', 'For a thoughtful user experience.'],
 ]
-// Add a photo as a third item: ['Name', 'Role', 'team1.webp'] with the file in public/img
-export const team = [ // TODO: replace with real names
-  ['Team Member', 'Lead Organiser'], ['Team Member', 'Tech Lead'], ['Team Member', 'Design Lead'], ['Team Member', 'Community Lead'],
+// Meet the Crew. photo: an image link (https://...) or a file name inside public/img/team
+export const team = [
+  { name: 'Member 1', role: 'Role', photo: '', linkedin: '' },
+  { name: 'Member 2', role: 'Role', photo: '', linkedin: '' },
+  { name: 'Member 3', role: 'Role', photo: '', linkedin: '' },
+  { name: 'Member 4', role: 'Role', photo: '', linkedin: '' },
+  { name: 'Member 5', role: 'Role', photo: '', linkedin: '' },
+  { name: 'Member 6', role: 'Role', photo: '', linkedin: '' },
+  { name: 'Member 7', role: 'Role', photo: '', linkedin: '' },
+  { name: 'Member 8', role: 'Role', photo: '', linkedin: '' },
 ]
 
 // TODO: finalise these answers with your event policies.
@@ -26,7 +35,7 @@ export const faqs = [
     ['When is it?', `${eventDate}.`], ['Where is it held?', later]]],
   ['Eligibility and Participation', [['Who can participate?', 'DevQueens is a women’s hackathon. Full eligibility rules will be shared with registration.'], ['Do I need experience?', 'Beginners are welcome to come and learn.']]],
   ['Team Formation', [['What is the team size?', later], ['Can I join without a team?', later]]],
-  ['Registration', [['How do I register?', 'Use the Register Now button to apply on Devfolio.'], ['Is there a fee?', later]]],
+  ['Registration', [['How do I register?', 'Use the Apply with Devfolio button.'], ['Is there a fee?', later]]],
   ['Hackathon Tracks', [['Which tracks are there?', 'Gen AI & ML, Sustainable Development, Open Innovation, Blockchain & Web 3, and IoT & Embedded Systems.']]],
   ['Project Submission', [['How and when do I submit?', later]]],
   ['Judging and Evaluation', [['How are projects judged?', 'On innovation, execution, usability, impact and presentation.']]],

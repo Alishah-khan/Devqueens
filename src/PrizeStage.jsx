@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Register } from './ui.jsx'
 
 const prizes = [
@@ -13,8 +14,16 @@ const Trophy = ({ color }) => (
 )
 
 export default function PrizeStage() {
+  const ref = useRef(null)
+  const [lit, setLit] = useState(false)
+  useEffect(() => {
+    const o = new IntersectionObserver(([e]) => setLit(e.isIntersecting), { threshold: .35 })
+    o.observe(ref.current)
+    return () => o.disconnect()
+  }, [])
   return (
-    <div className="mx-auto max-w-4xl text-center">
+    <div ref={ref} className={`stage mx-auto max-w-4xl text-center ${lit ? 'lit' : ''}`}>
+      <span className="beam left" aria-hidden="true" /><span className="beam right" aria-hidden="true" />
       <p className="glow-amount mt-2 text-5xl font-medium tracking-tight md:text-6xl">₹50,000</p>
       <div className="mt-10 grid items-start gap-4 md:grid-cols-3">
         {prizes.map(([place, amount, color, cls]) => (

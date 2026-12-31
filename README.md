@@ -4,9 +4,9 @@
     npm run dev      # preview on your computer
     npm run build    # output in dist/
 
-## Add the registration link
-Open `src/config.js` and paste your Devfolio URL into `devfolioUrl`.
-Every Register button then opens it. Do this before going live.
+## Add the Devfolio button
+Put your hackathon slug in `devfolioSlug` in `src/config.js`, rebuild and deploy.
+Then save your live https address in Devfolio (Brand integration > Verify), or the button stays hidden.
 
 ## Partnership enquiry form (optional database)
 Text, FAQs, team, awards and logo lists are in `src/content.js`.
